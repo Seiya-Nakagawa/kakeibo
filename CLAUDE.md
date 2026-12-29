@@ -16,6 +16,11 @@
 - GitHub Secrets: `BASTION_OCI_PRIVATE_KEY`（秘密鍵のみ）。IAM ユーザーは Portfolio・infra-oci と共用
 - 作業端末からの `deploy-oci.sh` 直接実行は、障害調査等の一時的な用途にのみ使う
 
+## 本番クラスタの操作
+
+- 本番の `kubectl` は、作業端末の kubeconfig ではなく SSH 経由で実行する
+  （`ssh oci-server "kubectl <サブコマンド> -n app-prod"`）
+
 ## GAS（`app/`）固有の事情
 
 デプロイ手順そのものはグローバル規約（`~/.claude/rules/gas-deploy-flow.md`）に従う。
